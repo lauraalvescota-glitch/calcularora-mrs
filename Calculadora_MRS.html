@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calculadora MRS - Sintomas da Menopausa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 20px auto;
+      line-height: 1.5;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    .intro {
+      margin-bottom: 15px;
+      padding: 10px;
+      background: #f5f5f5;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .question {
+      margin-bottom: 10px;
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+    .question label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    select {
+      min-width: 280px;
+      padding: 4px;
+    }
+    button {
+      padding: 10px 16px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    .results {
+      margin-top: 20px;
+    }
+    table#tabela-resumo {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 500px;
+      margin-top: 10px;
+    }
+    #tabela-resumo th, #tabela-resumo td {
+      border: 1px solid #000;
+      text-align: center;
+      padding: 10px;
+      font-weight: bold;
+    }
+    .score-text {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: normal;
+      margin-top: 4px;
+    }
+    small {
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Calculadora de Sintomas da Menopausa</h1>
+  <h2>Escala MRS (11 itens)</h2>
+
+  <div class="intro">
+    <p><strong>Como responder:</strong></p>
+    <ul>
+      <li>0 – Ausente</li>
+      <li>1 – Leve</li>
+      <li>2 – Moderado</li>
+      <li>3 – Intenso</li>
+      <li>4 – Muito intenso</li>
+    </ul>
+    <p><small>Os escores são somados por domínio (somatovegetativo, psicológico, geniturinário) e no total, com classificação automática.</small></p>
+  </div>
+
+  <!-- PERGUNTAS -->
+  <div class="question">
+    <label for="q1">1) Falta de ar, suores, calores</label>
+    <select id="q1">
+      <option value="0">0 – Ausente</option>
+      <option value="1">1 – Leve</option>
+      <option value="2">2 – Moderado</option>
+      <option value="3">3 – Intenso</option>
+      <option value="4">4 – Muito intenso</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label for="q2">2) Mal estar do coração (batidas do coração diferentes, saltos nas batidas, batidas mais longas, pressão)</label>
+    <select id="q2">
+      <option value="0">0 – Ausente</option>
+      <option value="1">1 – Leve</option>
+      <option value="2">2 – Moderado</option>
+      <option value="3">3 – Intenso</option>
+      <option value="4">4 – Muito intenso</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label for="q3">3) Problemas de sono (dificuldade em conciliar o sono, em dormir toda a noite e despertar-se cedo)</label>
+    <select id="q3">
+      <option value="0">0 – Ausente</option>
+      <option value="1">1 – Leve</option>
+      <option value="2">2 – Moderado</option>
+      <option value="3">3 – Intenso</option>
+      <option value="4">4 – Muito intenso</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label for="q4">4) Estado de ânimo depressivo (sentir-se decaída, triste, a ponto das lágrimas, falta de vontade, trocas de humor)</label>
+    <select id="q4">
+      <option value="0">0 – Ausente</option>
+      <option value="1">1 – Leve</option>
+      <option value="2">2 – Moderado</option>
+      <option value="3">3 – Intenso</option>
+      <option value="4">4 – Muito intenso</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label for="q5">5) Irritabilidade (sentir-se nervosa, tensa, agressiva)</label>
+    <select id="q5">
+      <option value="0">0 – Ausente</option>
+      <option value="1">1 – Leve</option>
+      <option value="2">2 – Moderado</option>
+      <option value="3">3 – Intenso</option>
+      <option value="4">4 – Muito intenso</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label for="q6">6) Ansiedade (impaciência, pânico)</label>
+    <select id="q6">
+      <option value="0">0 – Ausente</option>
+      <option value="1">1 – Leve</option>
+      <option value="2">2 – Moderado</option>
+      <option value="3">3 – Intenso</option>
+      <option value="4">4 – Muito intenso</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label for="q7">7) Esgotamento físico e mental (queda geral em seu desempenho, falta de concentração, falta de memória)</label>
+    <select id="q7">
+      <option value="0">0 – Ausente</option>
+      <option value="1">1 – Leve</option>
+      <option value="2">2 – Moderado</option>
+      <option value="3">3 – Intenso</option>
+      <option value="4">4 – Muito intenso</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label for="q8">8) Problemas sexuais (falta no desejo sexual, na atividade e satisfação)</label>
+    <select id="q8">
+      <option value="0">0 – Ausente</option>
+      <option value="1">1 – Leve</option>
+      <option value="2">2 – Moderado</option>
+      <option value="3">3 – Intenso</option>
+      <option value="4">4 – Muito intenso</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label for="q9">9) Problemas de bexiga (dificuldade de urinar, incontinência, desejo excessivo de urinar)</label>
+    <select id="q9">
+      <option value="0">0 – Ausente</option>
+      <option value="1">1 – Leve</option>
+      <option value="2">2 – Moderado</option>
+      <option value="3">3 – Intenso</option>
+      <option value="4">4 – Muito intenso</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label for="q10">10) Ressecamento vaginal (sensação de ressecamento, ardência e problemas durante a relação sexual)</label>
+    <select id="q10">
+      <option value="0">0 – Ausente</option>
+      <option value="1">1 – Leve</option>
+      <option value="2">2 – Moderado</option>
+      <option value="3">3 – Intenso</option>
+      <option value="4">4 – Muito intenso</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label for="q11">11) Problemas musculares e nas articulações (dores reumáticas e nas articulações)</label>
+    <select id="q11">
+      <option value="0">0 – Ausente</option>
+      <option value="1">1 – Leve</option>
+      <option value="2">2 – Moderado</option>
+      <option value="3">3 – Intenso</option>
+      <option value="4">4 – Muito intenso</option>
+    </select>
+  </div>
+
+  <button onclick="calcular()">Calcular escores</button>
+
+  <div class="results">
+    <h3>Resumo dos escores</h3>
+    <table id="tabela-resumo">
+      <tr>
+        <td id="cell-total">
+          Escore Total
+          <span id="text-total" class="score-text">–</span>
+        </td>
+        <td id="cell-somato">
+          Sintomas somatovegetativos
+          <span id="text-somato" class="score-text">–</span>
+        </td>
+      </tr>
+      <tr>
+        <td id="cell-psico">
+          Sintomas psicológicos
+          <span id="text-psico" class="score-text">–</span>
+        </td>
+        <td id="cell-uro">
+          Sintomas urogenitais
+          <span id="text-uro" class="score-text">–</span>
+        </td>
+      </tr>
+    </table>
+    <p><small>Cores: branco = assintomático/escasso; verde = leve; amarelo = moderado; vermelho = severo.</small></p>
+  </div>
+
+  <script>
+    // Lê valores das 11 questões
+    function obterValores() {
+      const v = {};
+      for (let i = 1; i <= 11; i++) {
+        v[i] = parseInt(document.getElementById("q" + i).value) || 0;
+      }
+      return v;
+    }
+
+    // Classificação por domínio com base nos pontos de corte fornecidos
+    function classificarSomato(score) {
+      // Somatovegetativo (0–16)
+      // 0–2 assint/escassos, 3–4 leves, 5–8 moderados, ≥9 severos
+      if (score <= 2) return { nivel: "assint", texto: "Assintomático ou escasso" };
+      if (score <= 4) return { nivel: "leve", texto: "Leve" };
+      if (score <= 8) return { nivel: "moderado", texto: "Moderado" };
+      return { nivel: "severo", texto: "Severo" };
+    }
+
+    function classificarPsico(score) {
+      // Psicológico (0–20)
+      // 0–1 assint, 2–3 leves, 4–6 moderados, ≥7 severos
+      if (score <= 1) return { nivel: "assint", texto: "Assintomático ou escasso" };
+      if (score <= 3) return { nivel: "leve", texto: "Leve" };
+      if (score <= 6) return { nivel: "moderado", texto: "Moderado" };
+      return { nivel: "severo", texto: "Severo" };
+    }
+
+    function classificarUro(score) {
+      // Urogenital (0–12)
+      // 0 assint, 1 leve, 2–3 moderado, ≥4 severo
+      if (score === 0) return { nivel: "assint", texto: "Assintomático ou escasso" };
+      if (score === 1) return { nivel: "leve", texto: "Leve" };
+      if (score <= 3) return { nivel: "moderado", texto: "Moderado" };
+      return { nivel: "severo", texto: "Severo" };
+    }
+
+    function classificarTotal(score) {
+      // Total (0–44)
+      // 0–4 assint, 5–8 leves, 9–15 moderados, ≥16 severos
+      if (score <= 4) return { nivel: "assint", texto: "Assintomático ou escasso" };
+      if (score <= 8) return { nivel: "leve", texto: "Leve" };
+      if (score <= 15) return { nivel: "moderado", texto: "Moderado" };
+      return { nivel: "severo", texto: "Severo" };
+    }
+
+    // Converte nível em cor
+    function corPorNivel(nivel) {
+      switch (nivel) {
+        case "assint":
+          return "white";        // assintomático ou escasso
+        case "leve":
+          return "lightgreen";   // verde
+        case "moderado":
+          return "khaki";        // amarelo claro
+        case "severo":
+          return "lightcoral";   // vermelho claro
+        default:
+          return "white";
+      }
+    }
+
+    function calcular() {
+      const v = obterValores();
+
+      // Domínios
+      const somato = v[1] + v[2] + v[3] + v[11];
+      const psico  = v[4] + v[5] + v[6] + v[7];
+      const uro    = v[8] + v[9] + v[10];
+      const total  = somato + psico + uro;
+
+      // Classificações
+      const cSomato = classificarSomato(somato);
+      const cPsico  = classificarPsico(psico);
+      const cUro    = classificarUro(uro);
+      const cTotal  = classificarTotal(total);
+
+      // Atualiza textos
+      document.getElementById("text-total").textContent =
+        total + " pontos (" + cTotal.texto + ")";
+      document.getElementById("text-somato").textContent =
+        somato + " pontos (" + cSomato.texto + ")";
+      document.getElementById("text-psico").textContent =
+        psico + " pontos (" + cPsico.texto + ")";
+      document.getElementById("text-uro").textContent =
+        uro + " pontos (" + cUro.texto + ")";
+
+      // Atualiza cores das células
+      document.getElementById("cell-total").style.backgroundColor = corPorNivel(cTotal.nivel);
+      document.getElementById("cell-somato").style.backgroundColor = corPorNivel(cSomato.nivel);
+      document.getElementById("cell-psico").style.backgroundColor = corPorNivel(cPsico.nivel);
+      document.getElementById("cell-uro").style.backgroundColor   = corPorNivel(cUro.nivel);
+    }
+  </script>
+</body>
+</html>
